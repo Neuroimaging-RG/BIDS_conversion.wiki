@@ -22,7 +22,9 @@ On the main page you can download a heuristic file that I've made for the DPRC -
 
 docker allows you to run heudiconv without installing all the dependencies (other programs it needs to run), if you want to run it without docker you will need: python 2.7, nipype, dcmstack and dcm2niix installed.
 
-## Generate a dicominfo.tsv which contains all the fields you can use to uniquely identify images for conversion
+## Generate a dicominfo.tsv file
+
+dicominfo.tsv contains all the fields you can use in the heuristic file to uniquely identify images for conversion.
 
 Run the following line in the directory where you have your subject DICOM folder (my folder is called ADPRC_0080_F0, replace this with your folder name)
 
@@ -36,30 +38,32 @@ In the above command line:
 
 * `-v $PWD:/data nipy/heudiconv` 
 
--v is for volume and is saying to assign the current location (PWD is print working directory) to a folder called /data in the contrainer
+-v is for volume and is saying to assign the current directory (PWD is print working directory) to a folder called /data in the container
 
 * `nipy/heudiconv`
-is running the heuidiconv program
+is running the heuidiconv program, anything after this is how you would run it if you weren't using docker.
 
 * `-d /data/{subject}/*`
 
-where -d '{subject}/*' finds all the DICOM files ({subject} expands to a subject ID so that the expression will match any files, that start with the subject ID. 
+where -d '{subject}/*' finds all the DICOM files ({subject} expands to the subject ID (see next bullet) so that the expression will match any files, that start with the subject ID. 
 
 * `-s ADPRC_0080_F0`
 
-specifies a subject ID for the conversion. NB see here[XXX] for more info where it states that this could be a list of multiple IDs - presumably if wanted to convert more than 1 subject at a time. I have not checked this.
+specifies a subject ID for the conversion. NB see [here](https://github.com/nipy/heudiconv) where it states that this could be a list of multiple IDs - presumably if wanted to convert more than 1 subject at a time. I have not checked this yet.
 
 * `-f ~/myheuristics/convertall.py`  
 
-attempts a heuristic implementation for this conversion, i.e. will try to convert all files
+attempts a heuristic implementation for this conversion, i.e. will try to convert all files, BUT
 
 * `-c none`
 
-states the file convertor is none, i.e. we will generate some folders and files to get us started, but no NIfTI conversion yet...
+states the file convertor is none, i.e. we will generate some folders and files to get us started, but no NIfTI conversion yet... so in this case we are looking at all the DICOM files and retrieving information about them and writing it to dicominfo.tsv but we are not converting any files to NIfTI. If you replace -c none with -c dcm2niix, all files will be converted to NIfTI and default names given.
 
 * `-o /data/output`
 
 specifies where to output the files to, a new directory called "output" within the current one.
+
+## Using dicominfo.tsv
 
 now if you type:
 
@@ -70,6 +74,9 @@ for list all, you will see a hidden directory (which is not there when you just 
 in .heudiconv/<your subject ID>/info/
 
 is a dicominfo.tsv file containing information about all DICOM images in the folder you specified, with the subject headings that are the same as the fields in seqinfo in the heuristic file (stay with me, all will become clear)
+
+I have found this is easiest to readin excel, but importing the tsv file with tab as deliminator so separate entry in each column. See [here] for my DPRC example ().
+
 
 e.g. 
      `docker run --rm -it -v $PWD:/data_current -v /data/SCRIPTS/BIDS_conversion/DPRC_WIP.py:/data_current/DPRC_WIP.py nipy/heudiconv -d /data_current/{subject}/* -s ADPRC_0080_F0 -f /data_current/DPRC_WIP.py -c dcm2niix -o /data_current/output`
