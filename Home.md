@@ -22,6 +22,12 @@ On the main page you can download a heuristic file that I've made for the DPRC -
 
 docker allows you to run heudiconv without installing all the dependencies (other programs it needs to run), if you want to run it without docker you will need: python 2.7, nipype, dcmstack and dcm2niix installed.
 
+3. install git on your machine
+
+You will need git to download the .py heuristic file on the main "code" page  
+
+e.g. search for “git client windows” 
+
 ## Generate a dicominfo.tsv file
 
 dicominfo.tsv contains all the fields you can use in the heuristic file to uniquely identify images for conversion.
