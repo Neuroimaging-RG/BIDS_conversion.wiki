@@ -53,6 +53,11 @@ now if you type:
 
 `ls -a`
 
+for list all, you will see a hidden directory (which is not there when you just use ls) called .heudiconv
+
+in .heudiconv/<your subject ID>/info/
+
+is a dicominfo.tsv file containing information about all DICOM images in the folder you specified, with the subject headings that are the same as the fields in seqinfo in the heuristic file (stay with me, all will become clear)
 
 e.g. 
      `docker run --rm -it -v $PWD:/data_current -v /data/SCRIPTS/BIDS_conversion/DPRC_WIP.py:/data_current/DPRC_WIP.py nipy/heudiconv -d /data_current/{subject}/* -s ADPRC_0080_F0 -f /data_current/DPRC_WIP.py -c dcm2niix -o /data_current/output`
