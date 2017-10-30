@@ -24,13 +24,32 @@ In the above command line:
 
 -v is for volume and is saying to assign the current location (PWD is print working directory) to a folder called /data in the contrainer
 
-`nipy/heudiconv`
+* `nipy/heudiconv`
 is running the heuidiconv program
 
-# this created the output folder with .heuriconv folders, but no NifTi conversion
+* `-d /data/{subject}/*`
+
+where -d '{subject}/*' finds all the DICOM files ({subject} expands to a subject ID so that the expression will match any files, that start with the subject ID. 
+
+* `-s ADPRC_0080_F0`
+
+specifies a subject ID for the conversion. NB see here[XXX] for more info where it states that this could be a list of multiple IDs - presumably if wanted to convert more than 1 subject at a time. I have not checked this.
+
+* `-f ~/myheuristics/convertall.py`  
+
+attempts a heuristic implementation for this conversion, i.e. will try to convert all files
+
+* `-c none`
+
+states the file convertor is none, i.e. we will generate some folders and files to get us started, but no NIfTI conversion yet...
+
+* `-o /data/output`
+
+specifies where to output the files to - a new directory with the current one.
+
 
 
 e.g. 
-     docker run --rm -it -v $PWD:/data_current -v /data/SCRIPTS/BIDS_conversion/DPRC_WIP.py:/data_current/DPRC_WIP.py nipy/heudiconv -d /data_current/{subject}/* -s ADPRC_0080_F0 -f /data_current/DPRC_WIP.py -c dcm2niix -o /data_current/output
+     `docker run --rm -it -v $PWD:/data_current -v /data/SCRIPTS/BIDS_conversion/DPRC_WIP.py:/data_current/DPRC_WIP.py nipy/heudiconv -d /data_current/{subject}/* -s ADPRC_0080_F0 -f /data_current/DPRC_WIP.py -c dcm2niix -o /data_current/output`
 
 where 
