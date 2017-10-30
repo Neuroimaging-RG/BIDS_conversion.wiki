@@ -1,8 +1,18 @@
-# Welcome to the BIDS_conversion wiki!
+# Welcome to the NRG BIDS_conversion wiki!
 
-This wiki takes you through step by step a DICOM to NIfTI conversion using heudiconv,(a DICOM to BIDS convertor). heudiconv can be found at this [link](https://github.com/nipy/heudiconv) also with some information and instructions.
+This wiki takes you through step by step a DICOM to NIfTI conversion using heudiconv which is a DICOM to BIDS convertor. heudiconv can be found at this [link](https://github.com/nipy/heudiconv) to download, along with some  information and instructions.
+
+In summary, you run the heudiconv program on your dicom files, passing along with it a "heuristic" python (.py ending file), which in essence is a text file, with some key information identifying specific images in your DICOM folder for conversion
+
+e.g. for a DTI scan, you might only want to convert the main data files, and not convert the scanner generated MB reference scan or FA maps. You may want to convert the blip-up and blip-down files separately and give them a certain name (that is BIDS compatible)
+
+If you are doing fMRI here is where you can name your different tasks or run numbers
+
+On the main page you can download a heuristic file that I've made for the DPRC - which contains a range of image types. Or you can find more examples [here](https://github.com/nipy/heudiconv) if you click on the heuristics folder.
 
 ***
+
+## Getting started
 
 1. Get docker [check with Martin]?
 `xxx`
@@ -12,7 +22,9 @@ This wiki takes you through step by step a DICOM to NIfTI conversion using heudi
 
 docker allows you to run heudiconv without installing all the dependencies (other programs it needs to run), if you want to run it without docker you will need: python 2.7, nipype, dcmstack and dcm2niix installed.
 
-3. Generate a dicominfo.tsv file by running the following line in the directory where you have your subject DICOM folder (my folder is called ADPRC_0080_F0, replace this with your folder name)
+## Generate a dicominfo.tsv which contains all the fields you can use to uniquely identify images for conversion
+
+Run the following line in the directory where you have your subject DICOM folder (my folder is called ADPRC_0080_F0, replace this with your folder name)
 
 `docker run --rm -it -v $PWD:/data nipy/heudiconv -d /data/{subject}/* -s ADPRC_0080_F0 -f /heuristics/convertall.py -c none -o /data/output`
 
