@@ -1,6 +1,11 @@
 # Welcome to the BIDS_conversion wiki!
 
+where [link](https://github.com/nipy/heudiconv)
 ## To use heudiconv (a DICOM to BIDS convertor) to convert your image files do the following:
+
+
+***
+
 
 1. Get docker [check with Martin]?
 `xxx`
@@ -52,4 +57,3 @@ specifies where to output the files to - a new directory with the current one.
 e.g. 
      `docker run --rm -it -v $PWD:/data_current -v /data/SCRIPTS/BIDS_conversion/DPRC_WIP.py:/data_current/DPRC_WIP.py nipy/heudiconv -d /data_current/{subject}/* -s ADPRC_0080_F0 -f /data_current/DPRC_WIP.py -c dcm2niix -o /data_current/output`
 
-where 
