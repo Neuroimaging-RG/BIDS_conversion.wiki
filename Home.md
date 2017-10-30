@@ -79,11 +79,13 @@ I have found this is easiest to read in excel, but importing the tsv file with t
 
 ## Editing the heuristic file
 
+On the main page, under code, you can download my heuristic file, called DPRC_WIP.py. You can used this file as a starting point for your study heuristic file, and just edit it with information from the dicominfo.tsv you just generated. There are also lots of examples of other heuristic files [here](https://github.com/nipy/heudiconv/tree/master/heuristics)
 
+NB you are editing a python file, which can be finickity to about spaces and tabbing. Where possible don't paste in what looks like blank space as these may have other hidden characters. 
 
-## Running the conversion
+## Running the DICOM to BIDs conversion
 
+Now we are ready to run the conversion! The command line below is similar to what we ran above to generate the dicominfo.tsv, but now, we are mounting two volumes to the container, `-v $PWD:/data_current` is where the working directory is, as before, but the 2nd one is new: `-v /data/SCRIPTS/BIDS_conversion/DPRC_WIP.py` is where I'm keeping my heuristic files, and assigning it to `:/data_current/DPRC_WIP.py` in the container. And now `-f /data_current/DPRC_WIP.py` is feeding in our study specific heuristic 
 
-e.g. 
      `docker run --rm -it -v $PWD:/data_current -v /data/SCRIPTS/BIDS_conversion/DPRC_WIP.py:/data_current/DPRC_WIP.py nipy/heudiconv -d /data_current/{subject}/* -s ADPRC_0080_F0 -f /data_current/DPRC_WIP.py -c dcm2niix -o /data_current/output`
 
