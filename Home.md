@@ -1,11 +1,8 @@
 # Welcome to the BIDS_conversion wiki!
 
-where [link](https://github.com/nipy/heudiconv)
-## To use heudiconv (a DICOM to BIDS convertor) to convert your image files do the following:
-
+This wiki takes you through step by step a DICOM to NIfTI conversion using heudiconv,(a DICOM to BIDS convertor). heudiconv can be found at this [link](https://github.com/nipy/heudiconv) also with some information and instructions.
 
 ***
-
 
 1. Get docker [check with Martin]?
 `xxx`
@@ -50,8 +47,11 @@ states the file convertor is none, i.e. we will generate some folders and files 
 
 * `-o /data/output`
 
-specifies where to output the files to - a new directory with the current one.
+specifies where to output the files to, a new directory called "output" within the current one.
 
+now if you type:
+
+`ls -a`
 
 
 e.g. 
