@@ -6,7 +6,7 @@ In summary, you run the heudiconv program on your dicom files, passing along wit
 
 e.g. for a DTI scan, you might only want to convert the main data files, and not convert the scanner generated MB reference scan or FA maps. You may want to convert the blip-up and blip-down files separately and give them a certain name (that is BIDS compatible)
 
-If you are doing fMRI here is where you can name your different tasks or run numbers
+If you are doing fMRI here is where you can identify your different tasks or run numbers
 
 On the main page you can download a heuristic file that I've made for the DPRC - which contains a range of image types. Or you can find more examples [here](https://github.com/nipy/heudiconv) if you click on the heuristics folder.
 
@@ -75,7 +75,13 @@ in .heudiconv/<your subject ID>/info/
 
 is a dicominfo.tsv file containing information about all DICOM images in the folder you specified, with the subject headings that are the same as the fields in seqinfo in the heuristic file (stay with me, all will become clear)
 
-I have found this is easiest to readin excel, but importing the tsv file with tab as deliminator so separate entry in each column. See [here] for my DPRC example ().
+I have found this is easiest to read in excel, but importing the tsv file with tab as deliminator so separate entry in each column. See [here] for my DPRC example (XXX).
+
+## Editing the heuristic file
+
+
+
+## Running the conversion
 
 
 e.g. 
