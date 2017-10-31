@@ -4,7 +4,7 @@ This wiki takes you through step by step a DICOM to NIfTI conversion using heudi
 
 In summary, you run the heudiconv program on your dicom files, passing along with it a "heuristic" python (.py ending) file, which contains criteria for identifying specific images in your DICOM folder for the conversion,
 
-e.g. identifying which one is the DTI scan, and you can specify which files to convert:- you might only want to convert the main data files, and not the scanner generated FA maps. You may want to convert the blip-up and blip-down files and give them a certain name (that is BIDS compatible)
+e.g. for DTI scans, you can specify which files to convert:- you might only want to convert the main data files, and not the scanner generated FA maps. You may want to convert the blip-up and blip-down files and give them a certain name (that is BIDS compatible).
 
 If you are doing fMRI the heuristic file is where you can identify your different tasks or run numbers.
 
