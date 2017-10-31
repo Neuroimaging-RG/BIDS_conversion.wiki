@@ -1,21 +1,21 @@
 # Welcome to the NRG BIDS_conversion wiki!
 
-This wiki takes you through step by step a DICOM to NIfTI conversion using heudiconv which is a DICOM to BIDS convertor. heudiconv can be found at this [link](https://github.com/nipy/heudiconv) to download, along with some  information and instructions.
+This wiki takes you through step by step a DICOM to NIfTI conversion using heudiconv which is a DICOM to BIDS convertor. The heudiconv program can be found at this [link](https://github.com/nipy/heudiconv) to download, along with some information and instructions.
 
-In summary, you run the heudiconv program on your dicom files, passing along with it a "heuristic" python (.py ending file), which in essence is a text file, with some key information identifying specific images in your DICOM folder for conversion
+In summary, you run the heudiconv program on your dicom files, passing along with it a "heuristic" python (.py ending) file, which contains criteria for identifying specific images in your DICOM folder for the conversion,
 
-e.g. for a DTI scan, you might only want to convert the main data files, and not convert the scanner generated MB reference scan or FA maps. You may want to convert the blip-up and blip-down files separately and give them a certain name (that is BIDS compatible)
+e.g. identifying which one is the DTI scan, and you can specify which files to convert:- you might only want to convert the main data files, and not the scanner generated FA maps. You may want to convert the blip-up and blip-down files and give them a certain name (that is BIDS compatible)
 
-If you are doing fMRI here is where you can identify your different tasks or run numbers
+If you are doing fMRI the heuristic file is where you can identify your different tasks or run numbers.
 
-On the main page you can download a heuristic file that I've made for the DPRC - which contains a range of image types. Or you can find more examples [here](https://github.com/nipy/heudiconv) if you click on the heuristics folder.
+On the main page you can download a heuristic file that I've made for the DPRC study - which contains a range of image types (T1, T2, FLAIR, resting state, field map, ASL, DTI, SWI). Or you can find more examples [here](https://github.com/nipy/heudiconv) if you click on the heuristics folder.
 
 ***
 
 ## Getting started
 
-1. Get docker [check with Martin]?
-`xxx`
+1. Get docker  - if you are not sure how to do this you can ask Centre for eReserach to help (eresearch-vm@list.auckland.ac.nz)
+
 2. Pull the docker container that allows you to run heudiconv, by typing: 
 
 `docker pull nipy/heudiconv`
@@ -24,9 +24,9 @@ docker allows you to run heudiconv without installing all the dependencies (othe
 
 3. install git on your machine
 
-You will need git to download the .py heuristic file on the main "code" page  
+This is not essential for downloading the .py heuristic file on the main "code" page, but will be useful in the future for sharing any code or changes you make.  
 
-e.g. search for “git client windows” 
+e.g. search for “git client windows”  or ask CeR about installing on your VM.
 
 ## Generate a dicominfo.tsv file
 
@@ -34,11 +34,10 @@ dicominfo.tsv contains all the fields you can use in the heuristic file to uniqu
 
 Run the following line in the directory where you have your subject DICOM folder (my folder is called PQC_ADPRC_20170925, replace this with your folder name)
 
-`docker run --rm -it -v $PWD:/data nipy/heudiconv -d /data/{subject}/* -s PQC_ADPRC_20170925 -f /heuristics/convertall.py -c none -o /data/output`
+`docker run --rm -it -v $PWD:/data nipy/heudiconv -d /data/{subject}/* -s PQC_ADPRC_20170925 -f /heuristics/convertall.py -c dcm2niix-o /data/output`
 
 In the above command line:
 
-### [XXX change this bit to do conversion to generate some files]
 * `docker run --rm -it`
 
 --rm is to remove the container after running the following command and -it is to run in interactive terminal
@@ -48,7 +47,7 @@ In the above command line:
 -v is for volume and is saying to assign the current directory (PWD is print working directory) to a folder called /data in the container
 
 * `nipy/heudiconv`
-is running the heuidiconv program, anything after this is how you would run it if you weren't using docker.
+is running the heuidiconv container, text after this point is how you would run the heudiconv program if you weren't using docker.
 
 * `-d /data/{subject}/*`
 
@@ -62,9 +61,17 @@ specifies a subject ID for the conversion. NB see [here](https://github.com/nipy
 
 uses a heuristic for this conversion called convertall.py, i.e. will try to convert all files, BUT as we've set
 
-* `-c none`
+* `-c dcm2niix`
 
-the file convertor is none, i.e. we will generate some folders and files to get us started, but no NIfTI conversion yet... so in this case heudiconv is analysing all the DICOM files and writing it to dicominfo.tsv but we are not converting any files to NIfTI yet. 
+i.e. we will generate some folders and files to get us started, but we haven't specified any unique identifiers for the NIfTI conversion yet... 
+
+heudiconv is analysing all the DICOM files and writing it to dicominfo.tsv and converting to NIfTI files, but we are not naming any of the files yet. 
+
+If you know that you just want to generate the dicom.tsv file first, you can use the option
+
+`-c none`
+
+the file convertor is none, and you will get no nifti images converted, but it will generate the dicominfo.tsv file as below.
 
 * `-o /data/output`
 
