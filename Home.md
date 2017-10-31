@@ -63,15 +63,13 @@ uses a heuristic for this conversion called convertall.py, i.e. will try to conv
 
 * `-c dcm2niix`
 
-i.e. we will generate some folders and files to get us started, but we haven't specified any unique identifiers for the NIfTI conversion yet... 
+i.e. we will generate some folders and files to get us started, but we haven't specified any unique identifiers for naming the NIfTI files yet... 
 
-heudiconv is analysing all the DICOM files and writing it to dicominfo.tsv and converting to NIfTI files, but we are not naming any of the files yet. 
-
-If you know that you just want to generate the dicom.tsv file first, you can use the option
+If you know that you just want to generate the dicom.tsv file first, without the NIfTI images (since you will probably want to rename them anyway) you can use the option
 
 `-c none`
 
-the file convertor is none, and you will get no nifti images converted, but it will generate the dicominfo.tsv file as below.
+the file convertor is none, and you will get no nifti images converted, but it will generate the dicominfo.tsv file.
 
 * `-o /data/output`
 
@@ -87,7 +85,13 @@ you will see the output folder has been generated, but if you type
 
 `ls output/`
 
-it appears empty, which makes sense as we have not generated any NIfTI files yet, but we want to access the dicominfo.tsv file. So if you now type:
+it contains another folder with the same name, output/PQC_ADPRC_20170925/ and within it are NIfTI images, but not with very sensible names...
+
+A quick way to look at them (if you have FSL installed) will be 
+
+`fslview output/PQC_ADPRC_20170925/run001-1.nii.gz &`
+
+but we want to access the dicominfo.tsv file. So if you now type:
 
 `ls -a output/`
 
