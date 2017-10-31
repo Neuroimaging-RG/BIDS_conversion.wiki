@@ -111,5 +111,5 @@ NB you are editing a python file, which can be finickity to about spaces and tab
 
 Now we are ready to run the conversion! The command line below is similar to what we ran above to generate the dicominfo.tsv, but now, we are mounting two volumes to the container, `-v $PWD:/data_current` is where the working directory is, as before, but the 2nd one is new: `-v /data/SCRIPTS/BIDS_conversion/DPRC_WIP.py` is where I'm keeping my heuristic files, and assigning it to `:/data_current/DPRC_WIP.py` in the container. And now `-f /data_current/DPRC_WIP.py` is feeding in our study specific heuristic 
 
-     `docker run --rm -it -v $PWD:/data_current -v /data/SCRIPTS/BIDS_conversion/DPRC_WIP.py:/data_current/DPRC_WIP.py nipy/heudiconv -d /data_current/{subject}/* -s ADPRC_0080_F0 -f /data_current/DPRC_WIP.py -c dcm2niix -o /data_current/output`
+`docker run --rm -it -v $PWD:/data_current -v /data/SCRIPTS/BIDS_conversion/DPRC_WIP.py:/data_current/DPRC_WIP.py nipy/heudiconv -d /data_current/{subject}/* -s ADPRC_0080_F0 -f /data_current/DPRC_WIP.py -c dcm2niix -o /data_current/output`
 
