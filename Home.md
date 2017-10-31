@@ -85,7 +85,7 @@ I have found this is easiest to read in excel, but importing the tsv file with t
 
 ## Editing the heuristic file
 
-On the main page, under code, you can download my heuristic file, called DPRC_WIP.py. You can used this file as a starting point for your study heuristic file, and just edit it with information from the dicominfo.tsv you just generated. There are also lots of examples of other heuristic files [here](https://github.com/nipy/heudiconv/tree/master/heuristics)
+On the main page, under code, you can download my heuristic file, called DPRC_WIP.py. You can used this file as a starting point for your study heuristic file, and just edit it with information from the dicominfo.tsv you just generated. There are also lots of examples of other heuristic files [here](https://github.com/nipy/heudiconv/tree/master/heuristics), for example see banda-bids.py for 4 different fMRI tasks with the MB and reference scan and how to name them.
 
 NB you are editing a python file, which can be finickity to about spaces and tabbing. Where possible don't paste in what looks like blank space as these may have other hidden characters. 
 
