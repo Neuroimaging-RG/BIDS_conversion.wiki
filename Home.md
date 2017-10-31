@@ -83,16 +83,19 @@ it appears empty, which makes sense as we have not generated any NIfTI files yet
 
 `ls -a output/`
 
-for list all, you will see a hidden directory called .heudiconv
+for list all, you will see a hidden directory called .heudiconv. In 
 
-in output/.heudiconv/PQC_ADPRC_20170925/info/
+`output/.heudiconv/PQC_ADPRC_20170925/info/`
 
 is a dicominfo.tsv file containing information about all DICOM images in the folder you specified, with the subject headings that are the same as the fields in seqinfo in the heuristic file (stay with me, all will become clear)
 
-I have found this is easiest to read in excel, but importing the tsv file with tab as deliminator so separate entry in each column  See [here] XXX, but you can view it in text editor on your machine, e.g. pluma
+I have found this is easiest to read in excel, but importing the tsv file with tab as deliminator so separate entry in each column, See [here] XXX, but you can view it in text editor on your machine, e.g. pluma
 
 `pluma output/.heudiconv/PQC_ADPRC_20170925/info/dicominfo.tsv &` 
 
+OR you can run [XXX]
+
+`docker run --rm -it -v $PWD:/data nipy/heudiconv -d /data/{subject}/* -s PQC_ADPRC_20170925 -f /heuristics/convertall.py -c dm2niix-o /data/output`
 
 If you replace -c none with -c dcm2niix, all files will be converted to NIfTI and default names given.
 
