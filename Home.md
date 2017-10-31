@@ -97,20 +97,14 @@ for list all, you will see a hidden directory called .heudiconv. In
 
 is a dicominfo.tsv file containing information about all DICOM images in the folder you specified, with the subject headings that are the same as the fields in seqinfo in the heuristic file (stay with me, all will become clear)
 
-I have found this is easiest to read in excel, but importing the tsv file with tab as deliminator so separate entry in each column, See [here] XXX, but you can view it in text editor on your machine, e.g. pluma
+I have found this is easiest to read in excel, but importing the tsv file with tab as deliminator so separate entry in each column, See [here](https://github.com/Neuroimaging-RG/BIDS_conversion), but you can view it in text editor on your machine, e.g. pluma
 
 `pluma output/.heudiconv/PQC_ADPRC_20170925/info/dicominfo.tsv &` 
 
-OR you can run [XXX]
 
-`docker run --rm -it -v $PWD:/data nipy/heudiconv -d /data/{subject}/* -s PQC_ADPRC_20170925 -f /heuristics/convertall.py -c dcm2niix -o /data/output`
+## Creating a heuristic file
 
-If you replace -c none with -c dcm2niix, all files will be converted to NIfTI and default names given.
-
-
-## Editing the heuristic file
-
-On the main page, under code, you can download my heuristic file, called DPRC_WIP.py. You can used this file as a starting point for your study heuristic file, and just edit it with information from the dicominfo.tsv you just generated. There are also lots of examples of other heuristic files [here](https://github.com/nipy/heudiconv/tree/master/heuristics), for example see banda-bids.py for 4 different fMRI tasks with the MB and reference scan and how to name them.
+You will see in XXX that a copy of convertall.py has been made. You could use this as the starting point for your heuristic file, but it's not very useful as has no criteria set for converting the files. On the main page, under code, you can download my heuristic file, called DPRC_WIP.py. You can used this file as a starting point for your study heuristic file, and just edit it with information from the dicominfo.tsv you just generated. There are also lots of examples of other heuristic files [here](https://github.com/nipy/heudiconv/tree/master/heuristics), for example see banda-bids.py for 4 different fMRI tasks with the MB and reference scan and how to name them and some syntax to use to name multiple similar files.
 
 NB you are editing a python file, which can be finickity to about spaces and tabbing. Where possible don't paste in what looks like blank space as these may have other hidden characters. 
 
@@ -119,4 +113,7 @@ NB you are editing a python file, which can be finickity to about spaces and tab
 Now we are ready to run the conversion! The command line below is similar to what we ran above to generate the dicominfo.tsv, but now, we are mounting two volumes to the container, `-v $PWD:/data_current` is where the working directory is, as before, but the 2nd one is new: `-v /data/SCRIPTS/BIDS_conversion/DPRC_WIP.py` is where I'm keeping my heuristic files, and assigning it to `:/data_current/DPRC_WIP.py` in the container. And now `-f /data_current/DPRC_WIP.py` is feeding in our study specific heuristic 
 
 `docker run --rm -it -v $PWD:/data_current -v /data/SCRIPTS/BIDS_conversion/DPRC_WIP.py:/data_current/DPRC_WIP.py nipy/heudiconv -d /data_current/{subject}/* -s PQC_ADPRC_20170925 -f /data_current/DPRC_WIP.py -c dcm2niix -o /data_current/output`
+
+You should now see that the files are named more sensibly then when we used convertall.py and are BIDs compatieeeble!
+
 
