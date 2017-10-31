@@ -38,6 +38,7 @@ Run the following line in the directory where you have your subject DICOM folder
 
 In the above command line:
 
+### [XXX change this bit to do conversion to generate some files]
 * `docker run --rm -it`
 
 --rm is to remove the container after running the following command and -it is to run in interactive terminal
