@@ -34,7 +34,7 @@ dicominfo.tsv contains all the fields you can use in the heuristic file to uniqu
 
 Run the following line in the directory where you have your subject DICOM folder (my folder is called PQC_ADPRC_20170925, replace this with your folder name)
 
-`docker run --rm -it -v $PWD:/data nipy/heudiconv -d /data/{subject}/* -s PQC_ADPRC_20170925 -f /heuristics/convertall.py -c dcm2niix-o /data/output`
+`docker run --rm -it -v $PWD:/data nipy/heudiconv -d /data/{subject}/* -s PQC_ADPRC_20170925 -f /heuristics/convertall.py -c dcm2niix -o /data/output`
 
 In the above command line:
 
@@ -107,7 +107,7 @@ I have found this is easiest to read in excel, but importing the tsv file with t
 
 OR you can run [XXX]
 
-`docker run --rm -it -v $PWD:/data nipy/heudiconv -d /data/{subject}/* -s PQC_ADPRC_20170925 -f /heuristics/convertall.py -c dm2niix-o /data/output`
+`docker run --rm -it -v $PWD:/data nipy/heudiconv -d /data/{subject}/* -s PQC_ADPRC_20170925 -f /heuristics/convertall.py -c dcm2niix -o /data/output`
 
 If you replace -c none with -c dcm2niix, all files will be converted to NIfTI and default names given.
 
@@ -122,5 +122,5 @@ NB you are editing a python file, which can be finickity to about spaces and tab
 
 Now we are ready to run the conversion! The command line below is similar to what we ran above to generate the dicominfo.tsv, but now, we are mounting two volumes to the container, `-v $PWD:/data_current` is where the working directory is, as before, but the 2nd one is new: `-v /data/SCRIPTS/BIDS_conversion/DPRC_WIP.py` is where I'm keeping my heuristic files, and assigning it to `:/data_current/DPRC_WIP.py` in the container. And now `-f /data_current/DPRC_WIP.py` is feeding in our study specific heuristic 
 
-`docker run --rm -it -v $PWD:/data_current -v /data/SCRIPTS/BIDS_conversion/DPRC_WIP.py:/data_current/DPRC_WIP.py nipy/heudiconv -d /data_current/{subject}/* -s ADPRC_0080_F0 -f /data_current/DPRC_WIP.py -c dcm2niix -o /data_current/output`
+`docker run --rm -it -v $PWD:/data_current -v /data/SCRIPTS/BIDS_conversion/DPRC_WIP.py:/data_current/DPRC_WIP.py nipy/heudiconv -d /data_current/{subject}/* -s PQC_ADPRC_20170925 -f /data_current/DPRC_WIP.py -c dcm2niix -o /data_current/output`
 
