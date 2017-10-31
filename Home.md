@@ -32,9 +32,9 @@ e.g. search for “git client windows”
 
 dicominfo.tsv contains all the fields you can use in the heuristic file to uniquely identify images for conversion.
 
-Run the following line in the directory where you have your subject DICOM folder (my folder is called ADPRC_0080_F0, replace this with your folder name)
+Run the following line in the directory where you have your subject DICOM folder (my folder is called PQC_ADPRC_20170925, replace this with your folder name)
 
-`docker run --rm -it -v $PWD:/data nipy/heudiconv -d /data/{subject}/* -s ADPRC_0080_F0 -f /heuristics/convertall.py -c none -o /data/output`
+`docker run --rm -it -v $PWD:/data nipy/heudiconv -d /data/{subject}/* -s PQC_ADPRC_20170925 -f /heuristics/convertall.py -c none -o /data/output`
 
 In the above command line:
 
@@ -53,35 +53,49 @@ is running the heuidiconv program, anything after this is how you would run it i
 
 where -d '{subject}/*' finds all the DICOM files ({subject} expands to the subject ID (see next bullet) so that the expression will match any files, that start with the subject ID. 
 
-* `-s ADPRC_0080_F0`
+* `-s PQC_ADPRC_20170925`
 
-specifies a subject ID for the conversion. NB see [here](https://github.com/nipy/heudiconv) where it states that this could be a list of multiple IDs - presumably if wanted to convert more than 1 subject at a time. I have not checked this yet.
+specifies a subject ID for the conversion. NB see [here](https://github.com/nipy/heudiconv) where it states that this could be a list of multiple IDs - presumably if wanted to convert more than 1 subject at a time. I have not checked this yet. For a large number of subjects you would probably want to script this, or the input is a list of IDS
 
-* `-f ~/myheuristics/convertall.py`  
+* `-f ~/heuristics/convertall.py`  
 
-attempts a heuristic implementation for this conversion, i.e. will try to convert all files, BUT
+uses a heuristic for this conversion called convertall.py, i.e. will try to convert all files, BUT as we've set
 
 * `-c none`
 
-states the file convertor is none, i.e. we will generate some folders and files to get us started, but no NIfTI conversion yet... so in this case we are looking at all the DICOM files and retrieving information about them and writing it to dicominfo.tsv but we are not converting any files to NIfTI. If you replace -c none with -c dcm2niix, all files will be converted to NIfTI and default names given.
+the file convertor is none, i.e. we will generate some folders and files to get us started, but no NIfTI conversion yet... so in this case heudiconv is analysing all the DICOM files and writing it to dicominfo.tsv but we are not converting any files to NIfTI yet. 
 
 * `-o /data/output`
 
-specifies where to output the files to, a new directory called "output" within the current one.
+specifies where to output the files to, here it's a new directory called "output" within the current one, but this could be anywhere you wish.
 
 ## Using dicominfo.tsv
 
-now if you type:
+now if you type
 
-`ls -a`
+`ls`
 
-for list all, you will see a hidden directory (which is not there when you just use ls) called .heudiconv
+you will see the output folder has been generated, but if you type 
 
-in .heudiconv/<your subject ID>/info/
+`ls output/`
+
+it appears empty, which makes sense as we have not generated any NIfTI files yet, but we want to access the dicominfo.tsv file. So if you now type:
+
+`ls -a output/`
+
+for list all, you will see a hidden directory called .heudiconv
+
+in output/.heudiconv/PQC_ADPRC_20170925/info/
 
 is a dicominfo.tsv file containing information about all DICOM images in the folder you specified, with the subject headings that are the same as the fields in seqinfo in the heuristic file (stay with me, all will become clear)
 
-I have found this is easiest to read in excel, but importing the tsv file with tab as deliminator so separate entry in each column. See [here] for my DPRC example (XXX).
+I have found this is easiest to read in excel, but importing the tsv file with tab as deliminator so separate entry in each column  See [here] XXX, but you can view it in text editor on your machine, e.g. pluma
+
+`pluma output/.heudiconv/PQC_ADPRC_20170925/info/dicominfo.tsv &` 
+
+
+If you replace -c none with -c dcm2niix, all files will be converted to NIfTI and default names given.
+
 
 ## Editing the heuristic file
 
