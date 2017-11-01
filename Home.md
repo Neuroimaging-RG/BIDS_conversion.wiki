@@ -116,6 +116,8 @@ Now we are ready to run the conversion! The command line below is similar to wha
 
 `docker run --rm -it -v $PWD:/data_current -v /data/SCRIPTS/BIDS_conversion/DPRC_WIP.py:/data_current/DPRC_WIP.py nipy/heudiconv -d /data_current/{subject}/* -s PQC_ADPRC_20170925 -f /data_current/DPRC_WIP.py -c dcm2niix -o /data_current/output`
 
-You should now see that the files are named more sensibly then when we used convertall.py and are BIDs compatible!
+You should now see that the files are named more sensibly then when we used convertall.py and are BIDs compatible*!
+
+* see issues on subject names
 
 
