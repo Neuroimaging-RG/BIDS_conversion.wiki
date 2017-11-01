@@ -118,6 +118,6 @@ Now we are ready to run the conversion! The command line below is similar to wha
 
 You should now see that the files are named more sensibly then when we used convertall.py and are BIDs compatible*!
 
-*see issues on subject names
+*see issues tab on subject names
 
 
