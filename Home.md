@@ -124,4 +124,8 @@ You should now see that the files are named more sensibly then when we used conv
 
 *see issues tab on subject names
 
+## Conversion options
 
+`docker run --rm -it -v $PWD:/data_current -v /data/SCRIPTS/BIDS_conversion/DPRC_WIP.py:/data_current/DPRC_WIP.py nipy/heudiconv -d /data_current/{subject}/* -s PQC_ADPRC_20170925 -f /data_current/DPRC_WIP.py -c dcm2niix -b --minmeta -o /data_current/output`
+
+adding `-b --minmeta` as options after dcm2nixx above 
