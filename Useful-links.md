@@ -5,5 +5,6 @@ This is being updated as BIDS specification for new image types get added, worth
 
 * The BIDS working document for perfusion is [here](https://docs.google.com/document/d/15tnn5F10KpgHypaQJNNGiNKsni9035GtDqJzWqkkP6c/edit)
 
+* The BIDS working document for swi is [here](https://docs.google.com/document/d/1kyw9mGgacNqeMbp4xZet3RnDhcMmf4_BmRgKaOkO2Sc/edit)
 
 
