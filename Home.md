@@ -126,6 +126,11 @@ You should now see that the files are named more sensibly then when we used conv
 
 ## Conversion options
 
+if you use -b and --minmeta option for the conversion (see below for e.g.) then -b flag generates a json file with BIDS keys, and --minmeta flag restricts the json file to ONLY BIDS keys. I've had a quick look at this and e.g. the func data json file is huge if you just use -b option, but with minmeta is a lot smaller but presumably contains all the information you need.
+
+From the main heuidiconv BIDS page "Without --minmeta, the json file and the associated Nifti file contains DICOM metadata extracted using dicomstack. "
+
+adding `-b --minmeta` as options to line above:
+
 `docker run --rm -it -v $PWD:/data_current -v /data/SCRIPTS/BIDS_conversion/DPRC_WIP.py:/data_current/DPRC_WIP.py nipy/heudiconv -d /data_current/{subject}/* -s PQC_ADPRC_20170925 -f /data_current/DPRC_WIP.py -c dcm2niix -b --minmeta -o /data_current/output`
 
-adding `-b --minmeta` as options after dcm2nixx above 
